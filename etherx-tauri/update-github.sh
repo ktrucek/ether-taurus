@@ -17,6 +17,9 @@ if [[ -z "$REPO_ROOT" ]]; then
 fi
 
 PROJECT_PATH="$(realpath --relative-to="$REPO_ROOT" "$SCRIPT_DIR")"
+if [[ "$PROJECT_PATH" == "." ]]; then
+  PROJECT_PATH=""
+fi
 
 REMOTE="${GIT_REMOTE:-origin}"
 BRANCH="${GIT_BRANCH:-$(git branch --show-current 2>/dev/null || true)}"
@@ -35,10 +38,18 @@ fi
 
 echo "[update-github] Remote: $REMOTE"
 echo "[update-github] Branch: $BRANCH"
-echo "[update-github] Path:   $PROJECT_PATH"
+if [[ -n "$PROJECT_PATH" ]]; then
+  echo "[update-github] Path:   $PROJECT_PATH"
+else
+  echo "[update-github] Path:   ."
+fi
 
 # Stage only this project directory to avoid accidentally committing sibling folders.
-git add -A -- "$PROJECT_PATH"
+if [[ -n "$PROJECT_PATH" ]]; then
+  git -C "$REPO_ROOT" add -A -- "$PROJECT_PATH"
+else
+  git -C "$REPO_ROOT" add -A
+fi
 
 if git diff --cached --quiet; then
   echo "[update-github] Nema lokalnih izmjena za commit."
