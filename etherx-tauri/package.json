@@ -1,0 +1,21 @@
+{
+  "name": "etherx-browser",
+  "version": "2.4.131",
+  "description": "EtherX Browser — Web3 Desktop Browser (Tauri v2)",
+  "private": true,
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug",
+    "deploy:tauri": "bash ./deploy-tauri.sh",
+    "update:github": "bash ./update-github.sh",
+    "update:github:now": "bash ./update-github.sh \"update: quick sync\""
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2"
+  }
+}
